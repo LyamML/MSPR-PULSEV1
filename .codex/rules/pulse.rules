@@ -1,0 +1,26 @@
+# Règles Codex du projet PULSE V1 : commandes interdites aux agents.
+#
+# Rôle : appliquer à Codex la règle « pousser, ouvrir, approuver ou fusionner une pull request sont des gestes
+# de membre » (.agents/regles/travail-avec-ia.md), comme .claude/settings.json le fait pour Claude Code.
+# Codex ne lit ce fichier que si le membre a déclaré le projet « de confiance » (voir README).
+# Fonction expérimentale de Codex : elle bloque les commandes courantes, pas une commande enrobée dans un
+# script. La vraie protection reste celle des branches sur GitHub.
+#
+# prefix_rule : une règle qui compare le début de la commande lancée au motif « pattern », mot par mot ; les
+# mots suivants, quels qu'ils soient, ne changent rien.
+# decision = "forbidden" : la commande est refusée sans rien demander.
+# justification : la raison que Codex reçoit quand il est bloqué.
+
+# git push, quels que soient la branche et les options qui suivent.
+prefix_rule(
+    pattern = ["git", "push"],
+    decision = "forbidden",
+    justification = "Pousser est un geste de membre (.agents/regles/git-et-revue.md).",
+)
+
+# gh pr create, gh pr review et gh pr merge : une liste à l'intérieur du motif accepte l'un de ses mots.
+prefix_rule(
+    pattern = ["gh", "pr", ["create", "review", "merge"]],
+    decision = "forbidden",
+    justification = "Ouvrir, approuver et fusionner une pull request sont des gestes de membre (.agents/regles/git-et-revue.md).",
+)
