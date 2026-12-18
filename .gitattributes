@@ -1,0 +1,8 @@
+# Fins de ligne du dépôt PULSE V1.
+
+# text=auto : Git repère les fichiers texte et les enregistre avec la fin de ligne Unix (LF) ; chaque membre
+# les récupère dans le format de son système.
+* text=auto
+
+# Les hooks sont lancés par sh, qui ne lit pas la fin de ligne Windows (CRLF) : LF imposé dans le clone aussi.
+.githooks/* text eol=lf
