@@ -1,0 +1,183 @@
+# Journal du projet
+
+Décisions, règles modifiées, fonctionnalités terminées, reprises à la main et réunions du mercredi, les plus
+récentes en haut. Ce journal alimente le dossier de pilotage (L2, journal des arbitrages) et le bilan (L7).
+Chaque entrée porte une mention : Sans IA, Aide de l'IA ou Avec IA (`.agents/documentation/README.md`). Les
+entrées antérieures au 18/12/2026 après-midi portent l'ancienne forme « avec IA ».
+
+## 2026-12-18 · Simulateur traité comme un service externe
+
+- **Décidé** par Lyam sur proposition de l'agent (Avec IA), à valider à trois par la relecture de la pull
+  request de mise en place : `auth-simulator` reste une application distincte de `pulse-api`, traitée comme le
+  service d'une autre équipe :
+  - aucun code partagé : ni dépendance ni module commun, chacun a ses propres classes pour le contrat ;
+  - un seul point de contact, `HttpAuthServiceClient` et `AUTH_SERVICE_URL` ;
+  - aucune hypothèse sur l'intérieur du service ;
+  - un simulateur qui ignore PULSE ;
+  - deux vies séparées : `pulse-api` démarre même simulateur arrêté ;
+  - un seul dépôt, avec deux dossiers qui ne se connaissent pas.
+- **Pourquoi** : deux applications rendent démontrables l'appel par HTTP seul (ACC-AUTH-10, condition
+  bloquante), la panne pendant que PULSE tourne (REC-04) et le remplacement par simple changement d'URL ;
+  c'est aussi la lecture de HAC-TECH-001. Fusionner n'économiserait qu'un projet généré : le client HTTP et la
+  gestion des erreurs du contrat resteraient à écrire.
+- **Examiné** (Avec IA) : passer à une base (SQLite, ou PostgreSQL vu au cours J4) avec les données de
+  démonstration. Aucune décision : le stockage en mémoire (D-15) reste en vigueur.
+- **Question ouverte** : tester `AuthService` avec JUnit demande une fausse implémentation de
+  `AuthServiceClient`, que la règle « sans simulation » ne prévoit pas. À trancher à trois ; d'ici là, la
+  connexion et ses erreurs sont couvertes par Postman.
+- **Comment** (Avec IA) : conception et règles complétées par l'agent, sans commit.
+- **Où** : `docs/conception/04-architecture.md` (« Choix structurants », « Le simulateur, un service
+  externe », « Organisation du dépôt »), `docs/conception/02-modele-domaine.md`,
+  `.agents/regles/stack-et-perimetre.md` (« Architecture », « Tests »).
+
+## 2026-12-18 · Principes SOLID et branche `release`
+
+- **Demandé** par Lyam (Aide de l'IA), à valider à trois par la relecture de la pull request de mise en place :
+  - les principes SOLID du cours Java J2 guident en priorité le découpage du code ; chaque bloc annonce le
+    principe qui le guide, la relecture le vérifie, et SOLID n'ajoute aucune couche absente du cours ;
+  - une branche `release` s'intercale entre `develop` et `main`. Fin d'itération : `develop` → `release`,
+    tag `v0.N.0` (l'itération 0 donne `v0.0.1`). Correctif : branche `hotfix/…` depuis `release`, tag au
+    dernier chiffre suivant, puis report dans `develop`. `main` ne reçoit que les versions fonctionnelles :
+    `v1.0.0` à la remise.
+- **Vérifié** (Avec IA, sous-agent) : le sujet n'impose pas deux applications séparées pour PULSE et le
+  simulateur ; il impose l'appel en HTTP par le contrat, sans accès aux données internes du simulateur, une URL
+  configurable, un code identifiable et un 503 reproductible. Le choix de deux applications reste conforme et
+  suit l'esprit des textes.
+- **Comment** (Avec IA) : règles transcrites dans le clone, sans commit.
+- **Où** : `.agents/regles/stack-et-perimetre.md` (« Principes SOLID »), `.agents/regles/git-et-revue.md`
+  (« Versions »), `AGENTS.md`.
+
+## 2026-12-18 · Sauvegarde du vault débloquée
+
+- **Constat** : la jonction `EPSI Cours\MSPR-PULSEV1` pointait sur tout le dossier `MSPR2`, qui contient le clone
+  `PULSE V1`, un dépôt Git sans commit. obsidian-git ne pouvait plus rien ajouter (`unable to index file`) :
+  aucune sauvegarde du vault depuis 11 h 38.
+- **Fait** (Avec IA) : la jonction pointe désormais sur `PULSE V1\docs`. Obsidian affiche la conception, le
+  journal et le registre ; les PDF du sujet et `.agents/` n'y apparaissent plus.
+
+## 2026-12-18 · Consignes des agents dans le dépôt
+
+- **Décidé** (équipe, Aide de l'IA) :
+  - les consignes vont dans le dépôt, lisibles par Claude Code et Codex. `AGENTS.md` est l'entrée commune,
+    avec les garde-fous en une ligne chacun et la liste des fichiers à lire ; `CLAUDE.md` l'importe ;
+  - `.claude/` devient `.agents/` (`regles/`, `documentation/`). Le journal et le registre passent dans
+    `docs/`, car Codex protège `.agents/` en lecture seule ;
+  - blocage du push et des pull requests : `.claude/settings.json` pour Claude Code, `.codex/rules/pulse.rules`
+    pour Codex (chaque membre doit déclarer le projet de confiance dans Codex) ;
+  - aucune ligne `Co-authored-by` : réglage `attribution` de Claude Code, et hook `.githooks/commit-msg`
+    pour tous les outils, activé par `git config core.hooksPath .githooks` ;
+  - une seule copie : celles de `MSPR2\.claude` et `MSPR2\conception` sont supprimées ; les agents se lancent
+    à la racine du clone ; les PDF de l'école restent hors du dépôt ;
+  - premier commit sur `main` limité à `README.md`, `.gitignore` et `.gitattributes` ; le reste passe par une
+    pull request vers `develop`, dont l'approbation par Alan ou Kevin vaut validation à trois des règles.
+- **Comment** (Avec IA) : fichiers préparés dans le clone `PULSE V1`, sans commit.
+- **Où** : `AGENTS.md`, `.agents/regles/git-et-revue.md`.
+
+## 2026-12-18 · Méthode de travail et organisation
+
+- **Décidé** (équipe, Aide de l'IA ; l'agent a posé les questions et proposé, l'équipe a tranché) :
+  - les décisions se prennent à trois ; une règle ne se transgresse pas et ne change que par décision à
+    trois, pull request sur `.agents/regles/` et entrée au journal ;
+  - itérations d'un mercredi au suivant ; réunion : revue, rétro, planning, compte rendu au journal ;
+  - relecture en cercle, sens inversé à chaque itération, relais du troisième membre après 24 heures ;
+  - après la revue, `develop` passe dans `main` si la démo marche, avec un tag `v0.N` ;
+  - reprises à la main décidées en réunion, sans rythme fixe ; pendant une reprise, l'agent explique sans
+    écrire de code ;
+  - tests : JUnit 5 sur les services, sans démarrer Spring, écrits par l'agent dans un bloc séparé et
+    expliqués en détail ; un test par règle qui refuse ; collection Postman dans `docs/postman/` ; pas de test
+    du front en V1 ;
+  - trace de l'IA : la mention de chaque entrée du journal (Sans IA, Aide de l'IA, Avec IA), à la place de
+    la ligne `Co-authored-by` ;
+  - pas de confirmation supplémentaire dans les réglages des agents : la protection des branches suffit ;
+  - jalons : remise le lundi 8/02/2027, soutenance le lundi 22/02/2027, gel des fonctionnalités le
+    27/01/2027.
+- **Où** : `.agents/regles/organisation.md`, `travail-avec-ia.md`, `git-et-revue.md`, `stack-et-perimetre.md`.
+
+## 2026-12-18 · Décisions de conception validées
+
+- **Décidé** (équipe, Aide de l'IA) : décisions D-01 à D-15 validées telles que proposées. Points techniques :
+  `LocalDate` pour les dates (T-01) ; un filtre unique pour le jeton et les droits (T-03) ; React Router pour
+  la navigation (T-07).
+- **Accords** : JUnit 5 et React Router (`.agents/regles/code-autorise.md`).
+- **Où** : `docs/conception/README.md`, documents 02, 04 et 08.
+
+## 2026-12-18 · Relecture du dossier `.claude`
+
+- **Fait** (Lyam, avec IA) : une relecture indépendante a confronté `.claude/` à la demande de l'équipe.
+- **Précisé dans `regles/`** :
+  - la CI exécute les tests des projets ; les tests à écrire et leur outil se choisissent avant la première
+    pull request de code ;
+  - le blocage du client HTTP couvre toute la classe qui appelle le service ; le reste du package `auth`
+    suit les règles ordinaires ;
+  - le code modifié à la main fait toujours référence, pas seulement après une reprise ;
+  - en relecture, l'agent explique sans corriger : les corrections sont faites par l'auteur de la pull request ;
+  - le stockage en mémoire (D-15) et le relais `/api` (D-11) restent des décisions à valider ;
+  - les fichiers des modèles de départ (start.spring.io, Vite) sont listés dans le bloc d'initialisation ;
+  - une règle contredite par une demande continue de s'appliquer tant qu'elle n'est pas réécrite.
+- **Constat** : le dépôt GitHub est encore vide (ni commit ni branche) ; `.claude/` et `conception/` ne sont
+  pas encore dans le dépôt.
+
+## 2026-12-18 · Organisation du dossier `.claude` et façon de travailler avec l'IA
+
+- **Décidé** (Lyam, pour l'équipe) : l'IA sert à coder, bloc par bloc et fonctionnalité par fonctionnalité,
+  l'équipe gardant la main.
+- **Commentaires** : tout code écrit par un agent porte des commentaires pédagogiques, en français. Cette règle
+  remplace l'interdiction des commentaires décidée plus tôt le même jour.
+- **Code autorisé** :
+  - le mode strict (accord au cas par cas pour tout élément hors cours) est remplacé par quatre catégories :
+    vu en cours, stack connue, notion hors cours nécessaire, à demander ;
+  - le Docker d'une application Java rejoint la stack connue ;
+  - toute notion hors cours est expliquée dans le code et inscrite au registre ;
+  - le client HTTP reste bloqué.
+- **Git** : l'agent commite en local sur demande, jamais plus loin. Chaque pull request vers `develop` doit
+  passer la CI et être approuvée par un autre membre que son auteur (relecture croisée). L'agent peut
+  expliquer le code au relecteur.
+- **Reprises à la main** : régulièrement, sans IA. Leur rythme reste à fixer par l'équipe.
+- **Comment** : `.claude/` est réorganisé en deux parties, `regles/` et `documentation/`. Un
+  `.claude/settings.json` bloque pour les agents les commandes courantes de push, de pull request et de fusion.
+
+## 2026-12-18 · Lien avec Obsidian
+
+- **Fait** : `EPSI Cours\MSPR-PULSEV1` est une jonction vers le dossier du projet, pour lire la documentation
+  dans Obsidian.
+- **Règles** : ce dossier est exclu des cours autorisés, mais il reste sauvegardé avec le vault.
+
+## 2026-12-18 · Dossier de conception
+
+- **Fait** (Lyam, avec IA) : 10 documents et 23 diagrammes dans `conception/` (cas d'utilisation, modèle du
+  domaine, états, architecture, séquences, droits, contrat d'API, navigation, traçabilité).
+- **Contrôles** : une relecture indépendante a confronté le dossier au sujet ; 11 incohérences ont été
+  corrigées.
+- **À valider par l'équipe** : décisions D-01 à D-15 et points techniques T-01 à T-07.
+- **Ajout** : une vue d'ensemble (front, back, simulateur, jeton) dans son `README.md`.
+
+## 2026-12-18 · Backlog et branches
+
+- **Fait** (Lyam, avec IA) : les 20 user stories de HAC-BACKLOG-001 sont des issues #1 à #20 de
+  `LyamML/MSPR-PULSEV1`, avec 9 labels. Elles sont suivies dans le tableau GitHub Projects « PULSE V1 –
+  Backlog ».
+- **Branches** : `main` est protégée ; `develop` sert à l'intégration ; une branche `feature/…` par
+  fonctionnalité part de `develop`.
+- **Répartition des rôles** : l'équipe la fait elle-même ; la proposition de l'IA n'a pas été retenue.
+
+## 2026-12-18 · Stack
+
+- **Décidé** (équipe) : front React + Vite ; back Java / Spring Boot pour PULSE et pour le simulateur.
+- **Conventions** (Lyam) : identifiants du code en anglais.
+- **Comment** : les analyses de stack sont dans les PDF « proposition de stack front / back ».
+- **Constat** : le sujet n'impose pas Java ; ce choix reste dans la pile existante de HealthAI Coach.
+
+## 2026-12-18 · Docker, CI et dépôt
+
+- **Décidé** :
+  - conteneuriser dès V1, avec une CI simple (consigne du prof) ;
+  - dépôt sur GitHub, donc CI avec GitHub Actions ;
+  - autoriser HTML, CSS, JavaScript et les frameworks front.
+
+## 2026-12-18 · Prise en main du sujet
+
+- **Fait** (Lyam, avec IA) : sujet et annexes résumés dans `documentation/sujet-pulse-v1.md`.
+- **Périmètre** : V1 seulement, car l'année compte trois MSPR, une par version de PULSE.
+- **Décidé** :
+  - code limité aux cours de l'équipe, d'abord Java, puis tout le vault ;
+  - client HTTP vers le simulateur bloqué : l'équipe lit la documentation elle-même.

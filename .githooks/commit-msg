@@ -1,0 +1,22 @@
+#!/bin/sh
+# Hook Git « commit-msg » du projet PULSE V1 (cours Git : hooks, commit-msg).
+#
+# Rôle : effacer du message de commit toute ligne « Co-authored-by: … », quel que soit l'outil qui l'a écrite.
+# Codex l'ajoute selon un réglage du compte ChatGPT, qu'on ne peut pas couper depuis le dépôt.
+# Décision de l'équipe du 18/12/2026 : aucune mention d'outil dans les commits ; la trace de l'IA est la
+# mention de chaque entrée du journal (.agents/regles/git-et-revue.md).
+# Activation, une fois par clone : git config core.hooksPath .githooks
+#
+# Git lance ce script juste après la saisie du message, avec un seul argument, $1 : le chemin du fichier
+# temporaire qui contient le message. Ce que le script laisse dans ce fichier devient le message du commit.
+# Si le script se termine par une erreur (code de sortie différent de 0), Git annule le commit.
+
+# grep -v garde les lignes qui ne correspondent pas au motif ; -i ignore les majuscules (« Co-Authored-By »
+# comme « Co-authored-by ») ; ^ exige que le motif soit en début de ligne.
+# Le résultat va dans un fichier voisin, car on ne peut pas lire et réécrire le même fichier à la fois.
+# grep renvoie le code 1 quand il ne garde aucune ligne : « || true » empêche ce cas d'annuler le commit ici,
+# Git refusant ensuite de lui-même un message vide.
+grep -v -i '^co-authored-by:' "$1" > "$1.tmp" || true
+
+# mv remplace le message d'origine par la version nettoyée.
+mv "$1.tmp" "$1"
