@@ -1,9 +1,12 @@
 # Index des cours
 
-Ce qui figure dans le vault des cours (chez Lyam : `C:\Users\Lyam ML\Documents\epsi\EPSI Obsidian Vault\EPSI Cours\`), cours par cours :
+Ce qui figure dans le vault des cours (`../cours-epsi/`, voir `regles/code-autorise.md`), cours par cours :
 c'est la catégorie 1 de `regles/code-autorise.md`. Index établi le 2026-12-18 à partir de toutes les notes et
 des trois PDF Java. La note du vault fait foi : en cas de doute, ou quand le vault change (nouveau cours,
 nouvelle note), la relire et mettre cet index à jour.
+
+Les dossiers cités dans les titres sont rangés dans le vault sous des dossiers numérotés : `Docker/` se trouve
+dans `2 - Outils/`, `Python/` dans `1 - Développement/`, etc.
 
 Certaines notes sont des compléments ajoutés après coup, pas le support du prof : la note Java J2 (presque
 entière), « Intégration continue » et « DevOps ». Elles comptent comme cours ; quand le support du prof existe,

@@ -10,12 +10,12 @@ Où trouver l'information, et comment garder la trace de ce qui est fait. Dans `
 | Sujet, annexes HAC-*, règles RG-*, critères ACC-*, recette REC-*, données de démo | `documentation/sujet-pulse-v1.md`, à lire avant toute tâche ; sa première table liste les fichiers de l'école, qui font foi | en cas de doute sur une règle ou une valeur : ouvrir le document source |
 | Écrans de référence | annexe HAC-UX-001 (PDF d'images seules, hors du dépôt) | avant d'écrire un écran : regarder la page concernée |
 | Conception : cas d'utilisation, modèle, états, architecture, séquences, droits, contrat d'API, navigation, traçabilité | `docs/conception/`, index dans son `README.md` | avant d'écrire un bloc : le contrat d'API (07) et les droits (06) pour l'API, les états (03) pour une transition, la navigation (08) pour un écran |
-| Ce que l'issue demande, et son état | issue GitHub de la branche en cours ; tableau « PULSE V1 – Backlog » | au début d'une tâche |
+| Ce que la tâche demande, et son état | issue GitHub liée à la branche, s'il y en a une, sinon la demande du membre ; tableau « PULSE V1 – Backlog » | au début d'une tâche |
 | Ce qui a été fait, décidé, et comment | `docs/journal.md`, entrées les plus récentes en haut | au début d'une tâche : les dernières entrées |
 | Notions hors cours déjà utilisées et leur explication | `docs/notions-hors-cours.md` | avant d'utiliser un élément hors cours : vérifier s'il y est déjà |
 | Tests de l'API lancée | `docs/postman/` | avant une pull request `develop` → `release` ou `release` → `main`, et pendant la recette |
 | Itérations, réunion du mercredi, jalons | `regles/organisation.md` | pour situer une tâche dans le calendrier |
-| Cours de l'équipe | vault Obsidian, index dans `regles/index-des-cours.md` | pour vérifier qu'un élément est vu en cours |
+| Cours de l'équipe | vault Obsidian cloné dans `../cours-epsi/`, index dans `regles/index-des-cours.md` | pour vérifier qu'un élément est vu en cours |
 | Analyses déjà remises à l'équipe | PDF à la racine du dossier du sujet, hors du dépôt (chez Lyam : `MSPR2\`) : « ce qui est attendu », propositions de stack front et back, lancement et organisation | pour l'historique ; les décisions qui en restent sont dans `regles/` |
 
 ## Tenir la documentation

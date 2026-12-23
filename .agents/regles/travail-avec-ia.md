@@ -30,7 +30,8 @@ configuration, ou quelques fichiers qui ne fonctionnent qu'ensemble (un DTO et s
    membre l'ait relu, et éventuellement modifié, avant de passer au bloc suivant.
 
 Une demande large (« fais la fonctionnalité F3 ») se découpe en blocs, proposés dans l'ordre puis réalisés un
-par un selon ces trois étapes. Le travail reste dans le périmètre de l'issue de la branche en cours.
+par un selon ces trois étapes. Le travail reste dans le périmètre de l'issue liée à la
+branche ou, sans issue, du sujet de la branche.
 
 Un service qui porte des règles métier est suivi d'un **bloc de tests** : l'agent écrit ses tests JUnit juste
 après lui, dans un bloc séparé, pour que le membre relise le service puis ses tests (ce qu'ils couvrent :
@@ -74,7 +75,7 @@ membre ce qui lui semble poser problème, sans le corriger de lui-même.
 
 À certains moments du projet, l'équipe relit ce qui a été fait et le modifie à la main, sans IA, pour reprendre
 la direction du projet. Une reprise se décide en réunion du mercredi, sans rythme fixe
-(`regles/organisation.md`) ; elle a son issue, sa branche et sa pull request, et commence quand un membre
+(`regles/organisation.md`) ; elle a sa branche et sa pull request, et commence quand un membre
 l'annonce, dans la conversation ou au journal. Pendant une reprise, un agent sollicité explique, répond aux
 questions et indique où chercher ; le code, c'est le membre qui l'écrit.
 

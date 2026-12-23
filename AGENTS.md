@@ -29,12 +29,12 @@ Décisions prises à trois. Chacune est détaillée dans le fichier cité, qui f
 8. **Git** : commit local seulement à la demande d'un membre, sur une branche `feature/…` ou `hotfix/…`, sans ligne
    `Co-authored-by` ; pousser, ouvrir, approuver et fusionner une pull request sont des gestes de membre
    (`regles/git-et-revue.md`).
-9. **Périmètre** : V1, dans l'issue de la branche en cours ; aucune nouvelle fonctionnalité après le gel du
+9. **Périmètre** : V1, dans l'issue ou le sujet de la branche en cours ; aucune nouvelle fonctionnalité après le gel du
    27/01/2027 (`regles/stack-et-perimetre.md`, `regles/organisation.md`).
 
 ## Déroulé d'une tâche
 
-1. **S'orienter** : lire les dernières entrées de `docs/journal.md`, puis l'issue de la branche en cours et les
+1. **S'orienter** : lire les dernières entrées de `docs/journal.md`, puis l'issue liée à la branche s'il y en a une, et les
    documents de conception qu'elle touche (`documentation/README.md` dit lesquels).
 2. **Travailler** selon les règles, un bloc à la fois, commentaires pédagogiques compris.
 3. **Tracer** : une décision prise ou une fonctionnalité terminée s'ajoute à `docs/journal.md` ; une notion hors

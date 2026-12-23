@@ -9,7 +9,7 @@ elle-même.
 - La réunion du mercredi enchaîne trois temps :
   1. **revue** : démo de ce qui a été fusionné dans `develop` ;
   2. **rétro** : ce qui a marché, ce qu'on change ;
-  3. **planning** : les issues de l'itération suivante passent en « Prêt », chacune avec son membre.
+  3. **planning** : l'équipe crée les issues qui manquent (`regles/git-et-revue.md`, « Issues ») ; celles de l'itération suivante passent en « Prêt », chacune avec son membre.
 - Un compte rendu court va au journal (`docs/journal.md`) : il alimente le dossier de pilotage (L2).
 - Après la revue, si la démo marche, `develop` passe dans `release` avec un tag `v0.N.0`
   (`regles/git-et-revue.md`, « Versions »).
