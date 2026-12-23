@@ -5,6 +5,15 @@ récentes en haut. Ce journal alimente le dossier de pilotage (L2, journal des a
 Chaque entrée porte une mention : Sans IA, Aide de l'IA ou Avec IA (`.agents/documentation/README.md`). Les
 entrées antérieures au 18/12/2026 après-midi portent l'ancienne forme « avec IA ».
 
+## 2026-12-23 · Issues créées en réunion
+
+- **Décidé** (équipe, Sans IA) : les issues se créent pendant les réunions, plus à chaque changement. Une pull
+  request peut être liée à une issue ou non. Remplace la règle « toute tâche a son issue ».
+- **Pourquoi** : créer une issue pour chaque petit changement ralentissait le travail.
+- **Comment** (Avec IA) : règles transcrites par l'agent, qui a ajouté la forme des branches et des commits sans
+  issue (`feature/<sujet>`, message sans numéro). Première application : la branche `feature/cours-partages`.
+- **Où** : `.agents/regles/git-et-revue.md` (« Issues »), `organisation.md`, `travail-avec-ia.md`, `AGENTS.md`.
+
 ## 2026-12-23 · Cours partagés entre les trois membres
 
 - **Décidé** par Lyam sur proposition de l'agent (Avec IA), à valider à trois par la relecture de la pull

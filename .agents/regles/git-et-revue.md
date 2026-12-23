@@ -10,11 +10,8 @@ tableau « PULSE V1 – Backlog » (Backlog → Prêt → En cours → En revue 
 | `main` | versions fonctionnelles seulement : `v1.0.0` à la remise | pull requests depuis `release` |
 | `release` | versions d'itération et correctifs, démontrés en revue | pull requests depuis `develop` et depuis les branches `hotfix/…` |
 | `develop` | intégration du travail de l'équipe | pull requests depuis les branches `feature/…`, et depuis `release` après un correctif |
-| `feature/<issue>-<sujet>` | une issue, créée depuis `develop` (ex. `feature/7-creer-objectif`) | commits de son membre |
-| `hotfix/<issue>-<sujet>` | un correctif, créé depuis `release` (ex. `hotfix/31-cible-negative`) | commits de son membre |
-
-Toute tâche a son issue, y compris les tâches techniques (initialisation des projets, Docker, CI), les
-correctifs et les reprises à la main : un membre la crée avant la branche.
+| `feature/<issue>-<sujet>`, ou `feature/<sujet>` sans issue | un sujet, créée depuis `develop` (ex. `feature/7-creer-objectif`, `feature/cours-partages`) | commits de son membre |
+| `hotfix/<issue>-<sujet>`, ou `hotfix/<sujet>` sans issue | un correctif, créé depuis `release` (ex. `hotfix/cible-negative`) | commits de son membre |
 
 **Mise en place** (dépôt encore vide le 18/12/2026) :
 
@@ -24,6 +21,13 @@ correctifs et les reprises à la main : un membre la crée avant la branche.
 3. Le reste (`AGENTS.md`, `CLAUDE.md`, `.agents/`, `docs/`, `.claude/`, `.codex/`, `.githooks/`) arrive par une
    branche `feature/<issue>-mise-en-place` et une pull request vers `develop`, relue par Alan ou Kevin : son
    approbation vaut validation à trois des règles écrites.
+
+## Issues
+
+Décision du 23/12/2026 : les issues se créent **en réunion d'équipe**, pas à la volée. Entre deux réunions, un
+changement sans issue (règle, technique, correctif, reprise à la main) se fait quand même : sa branche et ses
+commits ne portent pas de numéro, et la description de sa pull request dit ce qu'il apporte et pourquoi. Une
+pull request est donc liée à une issue ou non. L'agent ne demande pas de créer une issue pour commencer.
 
 ## Pull requests
 
@@ -42,11 +46,11 @@ Une pull request n'est fusionnée qu'à deux conditions :
 Sans réponse du relecteur désigné sous 24 heures, le troisième membre relit à sa place.
 
 La description d'une pull request indique ce qui change, comment le tester, les notions hors cours ajoutées, et
-`Closes #<issue>`.
+`Closes #<issue>` quand elle termine une issue.
 
 Le relecteur vérifie que :
 
-- le code fait ce que demande l'issue et respecte les règles RG- et ACC- concernées ;
+- le code fait ce que demande l'issue ou, sans issue, ce qu'annonce la description, et respecte les règles RG- et ACC- concernées ;
 - il comprend chaque bloc et saurait l'expliquer à l'oral ;
 - le découpage respecte les principes SOLID (`regles/stack-et-perimetre.md`, « Principes SOLID ») ;
 - les commentaires pédagogiques sont présents et exacts, et les notions hors cours inscrites au registre ;
@@ -67,7 +71,7 @@ SemVer, `MAJEUR.MINEUR.CORRECTIF` (cours Git) ; chaque tag se pousse avec `git p
   lance la collection Postman puis ouvre une pull request `develop` → `release`, relue comme les autres. Une
   fois fusionnée, il pose sur `release` le tag `v0.N.0`, où N est le numéro de l'itération (`v0.1.0` après
   l'itération 1). L'itération 0, qui n'apporte aucune fonctionnalité, donne `v0.0.1`.
-- **Correctif** : un défaut d'une version de `release` se corrige sur une branche `hotfix/<issue>-<sujet>`
+- **Correctif** : un défaut d'une version de `release` se corrige sur une branche `hotfix/…`
   créée depuis `release`, puis par une pull request vers `release`. Une fois fusionnée, le tag augmente le
   dernier chiffre (`v0.1.1`), puis une pull request `release` → `develop` reporte la correction dans
   `develop`.
@@ -85,8 +89,8 @@ settings*, pour que le propriétaire du dépôt soit soumis aux mêmes règles.
 ## Commits
 
 - Petits, un sujet par commit, sur une branche `feature/…` ou `hotfix/…`.
-- Message en français qui dit ce que fait le commit, suivi du numéro d'issue : `Ajoute la création d'un
-  objectif (#7)`.
+- Message en français qui dit ce que fait le commit, suivi du numéro d'issue s'il y en a une : `Ajoute la
+  création d'un objectif (#7)`.
 - Aucune ligne `Co-authored-by` ni mention d'outil dans les messages (décision du 18/12/2026) : la trace de
   l'IA est la mention de chaque entrée du journal. Claude Code est réglé pour ne pas l'écrire (`attribution`
   dans `.claude/settings.json`) ; pour Codex et tout autre outil, le hook `.githooks/commit-msg` efface ces
