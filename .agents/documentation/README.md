@@ -15,7 +15,7 @@ Où trouver l'information, et comment garder la trace de ce qui est fait. Dans `
 | Notions hors cours déjà utilisées et leur explication | `docs/notions-hors-cours.md` | avant d'utiliser un élément hors cours : vérifier s'il y est déjà |
 | Tests de l'API lancée | `docs/postman/` | avant une pull request `develop` → `release` ou `release` → `main`, et pendant la recette |
 | Itérations, réunion du mercredi, jalons | `regles/organisation.md` | pour situer une tâche dans le calendrier |
-| Cours de l'équipe | vault Obsidian, index dans `regles/index-des-cours.md` | pour vérifier qu'un élément est vu en cours |
+| Cours de l'équipe | vault Obsidian cloné dans `../cours-epsi/`, index dans `regles/index-des-cours.md` | pour vérifier qu'un élément est vu en cours |
 | Analyses déjà remises à l'équipe | PDF à la racine du dossier du sujet, hors du dépôt (chez Lyam : `MSPR2\`) : « ce qui est attendu », propositions de stack front et back, lancement et organisation | pour l'historique ; les décisions qui en restent sont dans `regles/` |
 
 ## Tenir la documentation

@@ -5,6 +5,18 @@ récentes en haut. Ce journal alimente le dossier de pilotage (L2, journal des a
 Chaque entrée porte une mention : Sans IA, Aide de l'IA ou Avec IA (`.agents/documentation/README.md`). Les
 entrées antérieures au 18/12/2026 après-midi portent l'ancienne forme « avec IA ».
 
+## 2026-12-23 · Cours partagés entre les trois membres
+
+- **Décidé** par Lyam sur proposition de l'agent (Avec IA), à valider à trois par la relecture de la pull
+  request : le vault des cours, dépôt privé `LyamML/Cours-EPSI`, est cloné par chaque membre à côté de ce dépôt,
+  dans `../cours-epsi/`. L'agent le lit sans le modifier ni en recopier le contenu ici.
+- **Pourquoi** : les règles citaient un chemin propre au PC de Lyam ; ailleurs, les agents n'avaient que
+  l'index. Un chemin relatif est le même sur tous les postes, pour Claude Code comme pour Codex.
+- **Comment** (Avec IA) : règles, README et registre modifiés par l'agent ; `.claude/settings.json` autorise
+  Claude Code à accéder à ce dossier.
+- **Où** : `.agents/regles/code-autorise.md` (« Vu en cours »), `.agents/regles/index-des-cours.md`,
+  `README.md` (« Cours de l'équipe »).
+
 ## 2026-12-18 · Simulateur traité comme un service externe
 
 - **Décidé** par Lyam sur proposition de l'agent (Avec IA), à valider à trois par la relecture de la pull

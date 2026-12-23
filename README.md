@@ -26,6 +26,23 @@ git config core.hooksPath .githooks
 La dernière commande active le hook de `.githooks/`, qui efface les lignes `Co-authored-by` des messages de
 commit.
 
+### Cours de l'équipe
+
+Les agents vérifient dans les notes de cours ce qu'ils ont le droit d'utiliser. Ces notes sont dans un dépôt
+privé, `LyamML/Cours-EPSI` (accès à demander à Lyam), à cloner **à côté** de celui-ci, sous le nom `cours-epsi` :
+
+```powershell
+git clone https://github.com/LyamML/Cours-EPSI.git ../cours-epsi
+```
+
+```text
+dossier parent, au choix/
+├── MSPR-PULSEV1/
+└── cours-epsi/
+```
+
+Commande à lancer à la racine de ce dépôt. Pour récupérer les nouveaux cours : `git -C ../cours-epsi pull`.
+
 ### Agents de code
 
 L'équipe code avec Claude Code et Codex, selon les consignes de `AGENTS.md`.

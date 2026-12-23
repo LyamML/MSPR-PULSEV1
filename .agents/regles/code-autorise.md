@@ -6,11 +6,15 @@ construction du langage, dépendance, instruction de configuration) relève d'un
 
 ## 1. Vu en cours
 
-Tout le vault Obsidian des cours (chez Lyam : `C:\Users\Lyam ML\Documents\epsi\EPSI Obsidian Vault\EPSI Cours\`) :
-notes de tous les dossiers, encadrés « complement », PDF de support de `_Fichiers/`. Ne sont pas des cours :
-`_Modèles/`, `.obsidian/` et `MSPR-PULSEV1/` (jonction vers la documentation de ce projet). Index détaillé :
-`regles/index-des-cours.md` ; en cas de doute, la note du vault fait foi. Sur un poste où le vault n'est pas à
-ce chemin, l'index fait foi et un doute se pose au membre.
+Tout le vault Obsidian des cours, un dépôt Git privé que chaque membre clone à côté de celui-ci, dans
+`../cours-epsi/` (chemin depuis la racine du dépôt ; installation dans `README.md`) : notes de tous les
+dossiers, encadrés « complement », PDF de support de `_Fichiers/`. Ne sont pas des cours : `_Modèles/`,
+`.obsidian/` et `7 - Projets/MSPR-PULSEV1/` (copie de la documentation de ce projet). Index détaillé :
+`regles/index-des-cours.md` ; en cas de doute, la note du vault fait foi. Sur un poste où `../cours-epsi/`
+n'existe pas, l'index fait foi et un doute se pose au membre.
+
+L'agent lit `../cours-epsi/` sans jamais le modifier, et n'en recopie pas les notes ni les PDF dans ce dépôt,
+qui est public.
 
 Quand un cours montre une façon de faire, c'est celle-là qu'on prend, même si une forme plus courte existe :
 couches Controller → Service → Repository, `record` pour les DTO, injection par constructeur,

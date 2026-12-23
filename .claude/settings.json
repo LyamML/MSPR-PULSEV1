@@ -1,5 +1,8 @@
 {
   "permissions": {
+    "additionalDirectories": [
+      "../cours-epsi"
+    ],
     "deny": [
       "Bash(git push *)",
       "Bash(gh pr create *)",
