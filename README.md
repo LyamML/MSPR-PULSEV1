@@ -55,6 +55,17 @@ L'équipe code avec Claude Code et Codex, selon les consignes de `AGENTS.md`.
 
 À venir avec l'itération 0 : `docker compose up --build -d`.
 
+
+### Simulateur d'authentification seul
+
+À lancer depuis la racine du dépôt ; il répond ensuite sur http://localhost:8082 :
+
+```powershell
+cd auth-simulator
+.\mvnw.cmd spring-boot:run
+```
+
+
 ## Organisation du dépôt
 
 - `AGENTS.md`, `CLAUDE.md`, `.agents/` : consignes des agents (règles et documentation)
