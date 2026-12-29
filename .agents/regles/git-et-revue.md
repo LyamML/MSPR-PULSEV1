@@ -108,7 +108,8 @@ settings*, pour que le propriétaire du dépôt soit soumis aux mêmes règles.
 ## Commits
 
 - Petits, un sujet par commit, sur une branche `feature/…` ou `hotfix/…`.
-- Message au format ci-dessous, le même pour les titres de pull request.
+- Message au format ci-dessous, le même pour les titres de pull request. Le hook `.githooks/commit-msg` refuse un
+  commit dont le titre ne commence pas par `type(portée): ` ; il ne contrôle pas les titres de pull request.
 - Aucune ligne `Co-authored-by` ni mention d'outil dans les messages (décision du 18/12/2026) : la trace de
   l'IA est la mention de chaque entrée du journal. Claude Code est réglé pour ne pas l'écrire (`attribution`
   dans `.claude/settings.json`) ; pour Codex et tout autre outil, le hook `.githooks/commit-msg` efface ces

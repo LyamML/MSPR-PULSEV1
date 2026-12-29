@@ -13,10 +13,11 @@ entrées antérieures au 18/12/2026 après-midi portent l'ancienne forme « avec
   Remplace la phrase libre suivie du numéro d'issue.
 - **Pourquoi** : les trois premières pull requests avaient chacune une forme différente, et celle
   d'`auth-simulator` n'avait ni assigné, ni label, ni milestone.
-- **Comment** (Avec IA) : règles et modèle de description écrits par l'agent ; branche par défaut changée par Lyam
-  sur GitHub. Les anciens messages ne sont pas réécrits.
+- **Comment** (Avec IA) : règles, modèle de description et contrôle du hook écrits par l'agent ; branche par défaut
+  changée par Lyam sur GitHub. Les anciens messages ne sont pas réécrits. Le hook ne joue que chez les membres
+  qui l'ont activé : `git config core.hooksPath .githooks`.
 - **Où** : `.agents/regles/git-et-revue.md` (« Pull requests », « Format des messages »), `AGENTS.md`,
-  `.github/pull_request_template.md`.
+  `.github/pull_request_template.md`, `.githooks/commit-msg`.
 
 ## 2026-12-23 · Issues créées en réunion
 
