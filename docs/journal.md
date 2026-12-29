@@ -5,6 +5,16 @@ récentes en haut. Ce journal alimente le dossier de pilotage (L2, journal des a
 Chaque entrée porte une mention : Sans IA, Aide de l'IA ou Avec IA (`.agents/documentation/README.md`). Les
 entrées antérieures au 18/12/2026 après-midi portent l'ancienne forme « avec IA ».
 
+## 2026-12-29 · Projet pulse-api créé
+
+- **Fait** (Lyam, Avec IA) : `pulse-api` existe, vide mais fonctionnel. Il compile, passe son test de démarrage
+  `contextLoads` et répond `404` au format ProblemDetail sur le port 8081 (issue #25).
+- **Comment** : projet généré par l'agent avec start.spring.io (Maven, Java 21, Web et Validation), commenté, puis
+  relu et lancé par Lyam. Le site ne propose plus Spring Boot 4.2.0 : généré en 4.2.1, puis version remise à
+  4.2.0 dans le `pom.xml`, comme pour `auth-simulator`. `mvnw` est marqué exécutable dans Git, sans quoi la CI,
+  sous Linux, ne pourrait pas le lancer.
+- **Où** : `pulse-api/`, `README.md` (« API de PULSE seule »).
+
 ## 2026-12-23 · Issues créées en réunion
 
 - **Décidé** (équipe, Sans IA) : les issues se créent pendant les réunions, plus à chaque changement. Une pull
