@@ -71,6 +71,15 @@ compile le projet et exécute ses tests.
 Erreur « JAVA_HOME environment variable is not defined correctly » juste après l'installation de Java : fermer
 puis rouvrir l'application qui contient le terminal.
 
+### Simulateur d'authentification seul
+
+À lancer depuis la racine du dépôt ; il répond ensuite sur http://localhost:8082 :
+
+```powershell
+cd auth-simulator
+.\mvnw.cmd spring-boot:run
+```
+
 ## Organisation du dépôt
 
 - `pulse-api/` : API REST de PULSE
