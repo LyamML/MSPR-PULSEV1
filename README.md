@@ -56,6 +56,16 @@ L'équipe code avec Claude Code et Codex, selon les consignes de `AGENTS.md`.
 
 À venir avec l'itération 0 : `docker compose up --build -d`.
 
+
+### Simulateur d'authentification seul
+
+À lancer depuis la racine du dépôt ; il répond ensuite sur http://localhost:8082 :
+
+```powershell
+cd auth-simulator
+.\mvnw.cmd spring-boot:run
+```
+
 ### API de PULSE seule
 
 Prérequis : Java 21. Maven n'est pas à installer, `mvnw.cmd` le télécharge au premier lancement. À lancer depuis
