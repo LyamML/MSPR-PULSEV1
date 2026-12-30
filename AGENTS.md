@@ -26,9 +26,10 @@ Décisions prises à trois. Chacune est détaillée dans le fichier cité, qui f
 7. **Sécurité** : aucun mot de passe, jeton, en-tête `Authorization` ni donnée individuelle superflue dans une
    réponse d'API, un écran ou un journal ; l'identité vient du jeton ; les droits se contrôlent dans l'API
    (`regles/securite.md`).
-8. **Git** : commit local seulement à la demande d'un membre, sur une branche `feature/…` ou `hotfix/…`, sans ligne
-   `Co-authored-by` ; pousser, ouvrir, approuver et fusionner une pull request sont des gestes de membre
-   (`regles/git-et-revue.md`).
+8. **Git** : commit local seulement à la demande d'un membre, sur une branche `feature/…` ou `hotfix/…`, avec un
+   message au format `type(portée): description (#issue)`, sans ligne `Co-authored-by` ; pousser, ouvrir,
+   approuver et fusionner une pull request sont des gestes de membre, à qui l'agent donne tous les champs à
+   remplir (`regles/git-et-revue.md`).
 9. **Périmètre** : V1, dans l'issue ou le sujet de la branche en cours ; aucune nouvelle fonctionnalité après le gel du
    27/01/2027 (`regles/stack-et-perimetre.md`, `regles/organisation.md`).
 

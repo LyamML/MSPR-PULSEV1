@@ -5,6 +5,19 @@ récentes en haut. Ce journal alimente le dossier de pilotage (L2, journal des a
 Chaque entrée porte une mention : Sans IA, Aide de l'IA ou Avec IA (`.agents/documentation/README.md`). Les
 entrées antérieures au 18/12/2026 après-midi portent l'ancienne forme « avec IA ».
 
+## 2026-12-29 · Format commun des commits et des pull requests
+
+- **Décidé** (équipe, sur proposition de Lyam avec l'agent ; accord d'Alan et Kevin transmis par Lyam) : les
+  commits et les titres de pull request suivent `type(portée): description (#issue)`, en français ; l'agent donne
+  tous les champs à remplir sur la page d'une pull request ; `develop` devient la branche par défaut sur GitHub.
+  Remplace la phrase libre suivie du numéro d'issue.
+- **Pourquoi** : les trois premières pull requests avaient chacune une forme différente, et celle
+  d'`auth-simulator` n'avait ni assigné, ni label, ni milestone.
+- **Comment** (Avec IA) : règles, modèle de description et contrôle du hook écrits par l'agent ; branche par défaut
+  changée par Lyam sur GitHub. Les anciens messages ne sont pas réécrits. Le hook ne joue que chez les membres
+  qui l'ont activé : `git config core.hooksPath .githooks`.
+- **Où** : `.agents/regles/git-et-revue.md` (« Pull requests », « Format des messages »), `AGENTS.md`,
+  `.github/pull_request_template.md`, `.githooks/commit-msg`.
 ## 2026-12-29 · Projet pulse-api créé
 
 - **Fait** (Lyam, Avec IA) : `pulse-api` existe, vide mais fonctionnel. Il compile, passe son test de démarrage

@@ -2,6 +2,8 @@
 
 Dépôt GitHub `LyamML/MSPR-PULSEV1` (public). Backlog : une issue par user story (#1 à #20), suivie dans le
 tableau « PULSE V1 – Backlog » (Backlog → Prêt → En cours → En revue → Terminé). Modèle de branches du cours Git.
+`develop` est la branche par défaut sur GitHub depuis le 29/12/2026 : les nouvelles pull requests la visent
+d'office, le modèle de description y est lu, et `Closes #<issue>` ferme l'issue à la fusion.
 
 ## Branches
 
@@ -45,8 +47,25 @@ Une pull request n'est fusionnée qu'à deux conditions :
 
 Sans réponse du relecteur désigné sous 24 heures, le troisième membre relit à sa place.
 
-La description d'une pull request indique ce qui change, comment le tester, les notions hors cours ajoutées, et
-`Closes #<issue>` quand elle termine une issue.
+Le **titre** d'une pull request suit le même format qu'un message de commit (« Format des messages »).
+
+La **description** indique ce qui change, comment le tester, les notions hors cours ajoutées, et
+`Closes #<issue>` quand elle termine une issue. GitHub la préremplit avec `.github/pull_request_template.md`.
+
+**Fiche de pull request** (décision du 29/12/2026) : quand une branche est prête à être poussée, l'agent donne au
+membre tout ce qu'il doit remplir sur la page GitHub. Il relève les valeurs sur l'issue, sans les deviner. Ouvrir
+la pull request reste un geste de membre.
+
+| Champ | Valeur |
+| --- | --- |
+| Base | `develop` pour une branche `feature/…` ; sinon, voir « Branches » |
+| Titre | au format des messages de commit |
+| Description | le modèle rempli, prêt à coller |
+| Reviewers | le relecteur désigné pour l'itération |
+| Assignees | l'auteur de la pull request |
+| Labels, Milestone | ceux de l'issue ; sans issue, l'itération en cours et le label qui convient |
+
+Comptes GitHub : `LyamML` (Lyam), `BibiFinance` (Alan), `HerissonK` (Kevin).
 
 Le relecteur vérifie que :
 
@@ -89,9 +108,33 @@ settings*, pour que le propriétaire du dépôt soit soumis aux mêmes règles.
 ## Commits
 
 - Petits, un sujet par commit, sur une branche `feature/…` ou `hotfix/…`.
-- Message en français qui dit ce que fait le commit, suivi du numéro d'issue s'il y en a une : `Ajoute la
-  création d'un objectif (#7)`.
+- Message au format ci-dessous, le même pour les titres de pull request. Le hook `.githooks/commit-msg` refuse un
+  commit dont le titre ne commence pas par `type(portée): ` ; il ne contrôle pas les titres de pull request.
 - Aucune ligne `Co-authored-by` ni mention d'outil dans les messages (décision du 18/12/2026) : la trace de
   l'IA est la mention de chaque entrée du journal. Claude Code est réglé pour ne pas l'écrire (`attribution`
   dans `.claude/settings.json`) ; pour Codex et tout autre outil, le hook `.githooks/commit-msg` efface ces
   lignes. Chaque membre l'active une fois dans son clone : `git config core.hooksPath .githooks`.
+
+### Format des messages
+
+Décision du 29/12/2026, pour les commits et les titres de pull request. Les anciens messages ne sont pas réécrits.
+
+```text
+type(portée): description (#issue)
+```
+
+- **type** : un mot du tableau, en minuscules.
+- **portée** : le dossier ou le sujet touché, en minuscules, avec des tirets à la place des espaces (`pulse-api`,
+  `goal`, `docker`, `journal`…).
+- **description** : en français, un verbe au présent qui dit ce que fait le commit, sans majuscule au début ni
+  point à la fin.
+- **(#issue)** : seulement si le travail est lié à une issue.
+
+| Type | Pour | Exemple |
+| --- | --- | --- |
+| `feat` | une nouveauté | `feat(goal): ajoute la création d'un objectif (#7)` |
+| `fix` | une correction | `fix(goal): refuse une cible négative (#7)` |
+| `docs` | la documentation et les règles | `docs(journal): ajoute la réunion du 30/12` |
+| `test` | les tests | `test(goal): couvre les refus (#7)` |
+| `refactor` | une réécriture qui ne change pas le comportement | `refactor(auth): extrait la lecture du jeton` |
+| `chore` | Docker, CI, configuration | `chore(docker): ajoute le compose.yaml (#28)` |
