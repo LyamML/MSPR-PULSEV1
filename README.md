@@ -55,8 +55,25 @@ L'équipe code avec Claude Code et Codex, selon les consignes de `AGENTS.md`.
 
 À venir avec l'itération 0 : `docker compose up --build -d`.
 
+### API de PULSE seule
+
+Prérequis : Java 21. Maven n'est pas à installer, `mvnw.cmd` le télécharge au premier lancement. À lancer depuis
+la racine du dépôt ; l'API répond ensuite sur http://localhost:8081 :
+
+```powershell
+cd pulse-api
+.\mvnw.cmd spring-boot:run
+```
+
+Tant qu'aucune route n'existe, elle répond `404` : c'est normal. `Ctrl + C` l'arrête, et `.\mvnw.cmd package`
+compile le projet et exécute ses tests.
+
+Erreur « JAVA_HOME environment variable is not defined correctly » juste après l'installation de Java : fermer
+puis rouvrir l'application qui contient le terminal.
+
 ## Organisation du dépôt
 
+- `pulse-api/` : API REST de PULSE
 - `AGENTS.md`, `CLAUDE.md`, `.agents/` : consignes des agents (règles et documentation)
 - `docs/conception/` : dossier de conception
 - `docs/journal.md` : décisions et travaux, les plus récents en haut

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Fichier de configuration Maven de pulse-api, l'API REST de PULSE (cours Java J3).
+    Maven le lit pour savoir quelles bibliothèques télécharger, puis comment compiler, tester et emballer le projet.
+    Généré par start.spring.io. Aucune dépendance vers auth-simulator : les deux projets sont séparés (ACC-QUAL-01).
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <!-- Version du format de ce fichier, la même pour tous les projets Maven actuels -->
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Projet parent : il fixe les versions des bibliothèques Spring. C'est pour cela que les dépendances
+         plus bas n'indiquent pas la leur.
+         4.2.0 est la version retenue par l'équipe ; start.spring.io ne propose plus que la 4.2.1, remplacée ici. -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.2.0</version>
+        <!-- Balise vide : Maven télécharge le parent au lieu de le chercher dans un dossier voisin -->
+        <relativePath/>
+    </parent>
+
+    <!-- Identité du projet : groupe, nom et version. Le nom et la version donnent celui du fichier produit,
+         target/pulse-api-0.0.1-SNAPSHOT.jar. SNAPSHOT signale une version en cours de développement. -->
+    <groupId>fr.epsi</groupId>
+    <artifactId>pulse-api</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>pulse-api</name>
+    <description>API REST de PULSE V1</description>
+
+    <!-- Balises laissées vides par start.spring.io : sans elles, le projet hériterait de l'adresse, de la licence,
+         des auteurs et du dépôt de Spring Boot, déclarés dans le projet parent -->
+    <url/>
+    <licenses>
+        <license/>
+    </licenses>
+    <developers>
+        <developer/>
+    </developers>
+    <scm>
+        <connection/>
+        <developerConnection/>
+        <tag/>
+        <url/>
+    </scm>
+
+    <properties>
+        <!-- Version de Java pour laquelle le code est compilé -->
+        <java.version>21</java.version>
+    </properties>
+
+    <dependencies>
+        <!-- Validation des données reçues : @Valid, @NotBlank, @Positive… (cours J4) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+        <!-- API REST : contrôleurs, conversion JSON et serveur Tomcat intégré (cours J3) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc</artifactId>
+        </dependency>
+
+        <!-- Outils de test associés aux deux dépendances ci-dessus ; ils apportent notamment JUnit 5.
+             scope test : disponibles pour les tests seulement, absents de l'application livrée. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Fournit la commande spring-boot:run, et place toutes les bibliothèques dans le .jar
+                 pour qu'il se lance seul avec java -jar -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>
