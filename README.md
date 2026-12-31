@@ -23,8 +23,9 @@ cd MSPR-PULSEV1
 git config core.hooksPath .githooks
 ```
 
-La dernière commande active le hook de `.githooks/`, qui efface les lignes `Co-authored-by` des messages de
-commit.
+La dernière commande active le hook de `.githooks/` : il efface les lignes `Co-authored-by` des messages de commit
+et refuse un titre qui ne suit pas le format `type(portée): description (#issue)`
+(`.agents/regles/git-et-revue.md`, « Format des messages »).
 
 ### Cours de l'équipe
 

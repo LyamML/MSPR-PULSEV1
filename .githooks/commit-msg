@@ -1,8 +1,13 @@
 #!/bin/sh
 # Hook Git « commit-msg » du projet PULSE V1 (cours Git : hooks, commit-msg).
 #
-# Rôle : effacer du message de commit toute ligne « Co-authored-by: … », quel que soit l'outil qui l'a écrite.
-# Codex l'ajoute selon un réglage du compte ChatGPT, qu'on ne peut pas couper depuis le dépôt.
+# Deux rôles :
+# 1. effacer du message de commit toute ligne « Co-authored-by: … », quel que soit l'outil qui l'a écrite ;
+# 2. refuser un message qui ne suit pas le format type(portée): description (#issue), décidé le 29/12/2026
+#    (.agents/regles/git-et-revue.md, « Format des messages »).
+#
+# Codex ajoute la ligne « Co-authored-by » selon un réglage du compte ChatGPT, qu'on ne peut pas couper depuis
+# le dépôt.
 # Décision de l'équipe du 18/12/2026 : aucune mention d'outil dans les commits ; la trace de l'IA est la
 # mention de chaque entrée du journal (.agents/regles/git-et-revue.md).
 # Activation, une fois par clone : git config core.hooksPath .githooks
@@ -10,6 +15,8 @@
 # Git lance ce script juste après la saisie du message, avec un seul argument, $1 : le chemin du fichier
 # temporaire qui contient le message. Ce que le script laisse dans ce fichier devient le message du commit.
 # Si le script se termine par une erreur (code de sortie différent de 0), Git annule le commit.
+
+# --- 1. Effacer les lignes Co-authored-by ---
 
 # grep -v garde les lignes qui ne correspondent pas au motif ; -i ignore les majuscules (« Co-Authored-By »
 # comme « Co-authored-by ») ; ^ exige que le motif soit en début de ligne.
@@ -20,3 +27,32 @@ grep -v -i '^co-authored-by:' "$1" > "$1.tmp" || true
 
 # mv remplace le message d'origine par la version nettoyée.
 mv "$1.tmp" "$1"
+
+# --- 2. Contrôler le format du titre ---
+
+# head -n 1 lit la première ligne du message, son titre ; $(…) range le résultat de la commande dans title.
+title=$(head -n 1 "$1")
+
+# case compare le titre à des motifs, où * remplace n'importe quel texte. Git écrit lui-même les titres
+# « Merge … » (fusion) et « Revert … » (annulation d'un commit) : exit 0 les accepte sans autre contrôle.
+case "$title" in
+  "Merge "*|"Revert "*) exit 0 ;;
+esac
+
+# Le motif se lit de gauche à droite :
+#   ^(feat|fix|docs|test|refactor|chore)   le titre commence par l'un des six types ;
+#   \([^() ]+\)                            la portée entre parenthèses, sans espace ni autre parenthèse ;
+#   : [^ ]                                 deux-points, un seul espace, puis le début de la description.
+# printf écrit le titre, que « | » transmet à grep. -E autorise ce genre de motif et -q n'affiche rien : seul compte le résultat, trouvé ou non.
+# Le « ! » inverse ce résultat : le bloc s'exécute quand le titre ne correspond pas.
+# Le reste de la règle (minuscules, français, numéro d'issue) n'est pas contrôlé ici : il se vérifie à la relecture.
+if ! printf '%s\n' "$title" | grep -qE '^(feat|fix|docs|test|refactor|chore)\([^() ]+\): [^ ]'; then
+  # >&2 envoie le texte vers la sortie des erreurs, que Git affiche au membre.
+  echo "Commit refusé : le titre ne suit pas le format de l'équipe." >&2
+  echo "  Reçu    : $title" >&2
+  echo "  Attendu : type(portée): description (#issue)" >&2
+  echo "  Exemple : feat(goal): ajoute la création d'un objectif (#7)" >&2
+  echo "  Types   : feat, fix, docs, test, refactor, chore" >&2
+  # Un code de sortie différent de 0 annule le commit. Les fichiers restent prêts à être commités.
+  exit 1
+fi
