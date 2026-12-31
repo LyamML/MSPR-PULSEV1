@@ -48,6 +48,23 @@ entrées antérieures au 18/12/2026 après-midi portent l'ancienne forme « avec
   sous Linux, ne pourrait pas le lancer.
 - **Où** : `pulse-api/`, `README.md` (« API de PULSE seule »).
 
+## 2026-12-23 · CI sans construction des images
+
+- **Décidé** (équipe, Aide de l'IA), à valider par la relecture de la pull request : la CI compile les projets et
+  exécute leurs tests ; elle ne construit plus les images Docker. Docker reste utilisé dès le début, sur le poste
+  de chaque membre. La conteneurisation industrielle et le déploiement en préproduction ne figurent plus dans la
+  section « Docker et CI » des règles : ils ne font pas partie de V1.
+- **Pourquoi** : le sujet demande un environnement reproductible et des vérifications automatisées simples, pas la
+  construction des images à chaque pull request ; le prof invite à utiliser Docker pour que les trois membres
+  aient le même environnement. La CI et Docker deviennent plus simples et ne dépendent plus l'un de l'autre.
+- **Contrepartie** : un Dockerfile cassé ne se voit plus dans la CI. `docker compose up --build -d` se lance donc
+  avant la démo du mercredi et avant de fusionner une modification de Docker.
+- **Répartition** : Docker pour Lyam, CI pour Alan.
+- **Comment** (Avec IA) : règle et conception modifiées par l'agent, qui a consulté le résumé du sujet, pas les PDF
+  de l'école.
+- **Où** : `.agents/regles/stack-et-perimetre.md` (« Stack retenue », « Docker et CI »),
+  `docs/conception/04-architecture.md` (« Intégration continue »).
+
 ## 2026-12-23 · Issues créées en réunion
 
 - **Décidé** (équipe, Sans IA) : les issues se créent pendant les réunions, plus à chaque changement. Une pull
