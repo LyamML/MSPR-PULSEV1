@@ -15,6 +15,24 @@ entrées antérieures au 18/12/2026 après-midi portent l'ancienne forme « avec
 - **Reste à faire** : ajouter le job `pulse-front` quand le projet sera dans `develop` (#27), vérifier qu'une erreur
   de compilation volontaire rend la CI rouge, puis rendre les jobs obligatoires pour fusionner (avec Lyam).
 - **Où** : `.github/workflows/ci.yml`, `docs/notions-hors-cours.md`.
+## 2026-12-31 · Les trois projets lancés avec Docker Compose
+
+- **Fait** (Lyam, Avec IA) : `docker compose up --build -d` construit et lance `pulse-front` (8080), `pulse-api`
+  (8081) et `auth-simulator` (8082), sans autre réglage (issue #28).
+- **Décidé** par Lyam : le Docker du front est livré dans la même pull request que celui des services Java, avant
+  l'arrivée du projet de Kevin (#27), pour ne pas en ouvrir une seconde ensuite. En attendant #27, la commande
+  complète échoue, faute de code à compiler ; `docker compose up --build -d pulse-api auth-simulator` fonctionne.
+- **Reste à faire** : relancer le tout avec le vrai `pulse-front` ; l'essai sur les trois postes.
+- **Choix** : un Dockerfile par projet, ceux des services Java presque identiques, plutôt qu'un seul partagé, car le
+  simulateur est traité comme un service externe ; pas de `depends_on` de `pulse-api` vers lui, pour qu'elle démarre
+  même s'il est arrêté ; des valeurs par défaut dans `compose.yaml`, pour qu'un clone neuf démarre sans fichier
+  `.env`.
+- **Comment** (Avec IA) : fichiers écrits et testés par l'agent, puis relus par Lyam. Le front a été testé avec un
+  projet Vite vide créé hors du dépôt : la page s'affiche, `/goals` renvoie `index.html`, et `/api/…` renvoie le
+  `404` de Spring. Les variables `AUTH_SERVICE_URL` et `AUTH_SIMULATOR_UNAVAILABLE` arrivent dans les conteneurs ;
+  le code Java les lira avec l'authentification.
+- **Où** : `compose.yaml`, `.env.example`, le `Dockerfile` de chaque projet, `pulse-front/nginx.conf`, `README.md`
+  (« Tout lancer avec Docker »).
 ## 2026-12-31 · Types et erreurs de l'authentification dans pulse-api
 
 - **Fait** (Lyam, Avec IA) : `pulse-api` a les types de l'authentification, l'interface `AuthServiceClient`, ses six
@@ -48,6 +66,7 @@ entrées antérieures au 18/12/2026 après-midi portent l'ancienne forme « avec
   qui l'ont activé : `git config core.hooksPath .githooks`.
 - **Où** : `.agents/regles/git-et-revue.md` (« Pull requests », « Format des messages »), `AGENTS.md`,
   `.github/pull_request_template.md`, `.githooks/commit-msg`.
+
 ## 2026-12-29 · Projet pulse-api créé
 
 - **Fait** (Lyam, Avec IA) : `pulse-api` existe, vide mais fonctionnel. Il compile, passe son test de démarrage
@@ -57,6 +76,23 @@ entrées antérieures au 18/12/2026 après-midi portent l'ancienne forme « avec
   4.2.0 dans le `pom.xml`, comme pour `auth-simulator`. `mvnw` est marqué exécutable dans Git, sans quoi la CI,
   sous Linux, ne pourrait pas le lancer.
 - **Où** : `pulse-api/`, `README.md` (« API de PULSE seule »).
+
+## 2026-12-23 · CI sans construction des images
+
+- **Décidé** (équipe, Aide de l'IA), à valider par la relecture de la pull request : la CI compile les projets et
+  exécute leurs tests ; elle ne construit plus les images Docker. Docker reste utilisé dès le début, sur le poste
+  de chaque membre. La conteneurisation industrielle et le déploiement en préproduction ne figurent plus dans la
+  section « Docker et CI » des règles : ils ne font pas partie de V1.
+- **Pourquoi** : le sujet demande un environnement reproductible et des vérifications automatisées simples, pas la
+  construction des images à chaque pull request ; le prof invite à utiliser Docker pour que les trois membres
+  aient le même environnement. La CI et Docker deviennent plus simples et ne dépendent plus l'un de l'autre.
+- **Contrepartie** : un Dockerfile cassé ne se voit plus dans la CI. `docker compose up --build -d` se lance donc
+  avant la démo du mercredi et avant de fusionner une modification de Docker.
+- **Répartition** : Docker pour Lyam, CI pour Alan.
+- **Comment** (Avec IA) : règle et conception modifiées par l'agent, qui a consulté le résumé du sujet, pas les PDF
+  de l'école.
+- **Où** : `.agents/regles/stack-et-perimetre.md` (« Stack retenue », « Docker et CI »),
+  `docs/conception/04-architecture.md` (« Intégration continue »).
 
 ## 2026-12-23 · Issues créées en réunion
 
