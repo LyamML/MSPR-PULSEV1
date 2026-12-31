@@ -1,0 +1,52 @@
+# Lancement de PULSE V1 sur le poste d'un membre (issue #28, cours Docker : Compose).
+# Une seule commande construit les images et démarre les conteneurs, avec les mêmes réglages pour tous.
+#
+# À la racine du dépôt :
+#   docker compose up --build -d    construit les images et démarre tout, en arrière-plan
+#   docker compose logs -f          affiche les journaux au fil de l'eau (Ctrl + C pour en sortir)
+#   docker compose down             arrête et supprime les conteneurs
+#
+# Aucune base de données ni volume : les données sont en mémoire en V1 (décision D-15). Elles reviennent donc à
+# leur état de départ à chaque redémarrage.
+
+# Chaque service devient un conteneur. Compose les place sur un même réseau, où le nom du service sert d'adresse :
+# pulse-api joint le simulateur à http://auth-simulator:8082.
+services:
+
+  # Simulateur du service d'authentification (contrat HAC-API-001), traité comme un service externe
+  auth-simulator:
+    # Dossier qui contient le Dockerfile
+    build: ./auth-simulator
+    # port du poste : port du conteneur. Ouvert sur le poste pour tester le simulateur avec Postman.
+    ports:
+      - "8082:8082"
+    environment:
+      # true : le simulateur répondra 503 à tout, pour démontrer la panne du service (REC-04).
+      # Pas encore lue par le code Java : elle le sera avec l'issue #32.
+      # ${NOM:-valeur} prend NOM dans le fichier .env ou dans le terminal ; absente ou vide, « valeur » s'applique.
+      # Un clone neuf démarre ainsi sans fichier .env.
+      AUTH_SIMULATOR_UNAVAILABLE: ${AUTH_SIMULATOR_UNAVAILABLE:-false}
+
+  # API REST de PULSE.
+  # Pas de depends_on vers le simulateur : pulse-api doit démarrer même s'il est arrêté, comme avec un vrai
+  # service externe (conception 04, « Le simulateur, un service externe »).
+  pulse-api:
+    build: ./pulse-api
+    # Ouvert sur le poste pour tester l'API avec Postman ; le front passe par le réseau de Compose
+    ports:
+      - "8081:8081"
+    environment:
+      # Adresse du service d'authentification, modifiable sans toucher au code (ACC-AUTH-11).
+      # Pas encore lue par le code Java : elle le sera avec l'authentification.
+      AUTH_SERVICE_URL: ${AUTH_SERVICE_URL:-http://auth-simulator:8082}
+
+  # Écrans de PULSE, servis par nginx, qui relaie aussi /api vers pulse-api (décision D-11)
+  pulse-front:
+    build: ./pulse-front
+    # L'application s'ouvre sur http://localhost:8080 ; nginx écoute sur le port 80 dans le conteneur
+    ports:
+      - "8080:80"
+    # Démarre pulse-api avant : nginx s'arrête au démarrage s'il ne trouve pas ce nom sur le réseau (nginx.conf).
+    # depends_on n'attend pas que l'API soit prête : pendant ses premières secondes, /api répond 502.
+    depends_on:
+      - pulse-api

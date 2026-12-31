@@ -1,0 +1,26 @@
+# Fichiers que COPY ne doit pas envoyer dans l'image (cours Docker, bonnes pratiques).
+# La construction est plus rapide, et rien d'inutile ou de personnel n'entre dans l'image.
+
+# Bibliothèques installées sur le poste : npm ci les réinstalle dans l'image. Certaines contiennent des programmes
+# propres à Windows, qui ne fonctionneraient pas sous Linux.
+node_modules/
+
+# Résultat d'une compilation faite sur le poste : l'image recompile tout elle-même
+dist/
+
+# Réglages des éditeurs de code, propres à chaque membre
+.idea/
+.vscode/
+
+# Documentation et historique Git, inutiles pour compiler
+*.md
+.git
+.gitignore
+.gitattributes
+
+# Fichiers de Docker, inutiles à l'intérieur de l'image
+Dockerfile
+.dockerignore
+
+# Variables d'environnement locales : elles ne doivent jamais se retrouver dans une image
+.env

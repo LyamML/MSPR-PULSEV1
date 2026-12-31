@@ -5,6 +5,24 @@ récentes en haut. Ce journal alimente le dossier de pilotage (L2, journal des a
 Chaque entrée porte une mention : Sans IA, Aide de l'IA ou Avec IA (`.agents/documentation/README.md`). Les
 entrées antérieures au 18/12/2026 après-midi portent l'ancienne forme « avec IA ».
 
+## 2026-12-31 · Les trois projets lancés avec Docker Compose
+
+- **Fait** (Lyam, Avec IA) : `docker compose up --build -d` construit et lance `pulse-front` (8080), `pulse-api`
+  (8081) et `auth-simulator` (8082), sans autre réglage (issue #28).
+- **Décidé** par Lyam : le Docker du front est livré dans la même pull request que celui des services Java, avant
+  l'arrivée du projet de Kevin (#27), pour ne pas en ouvrir une seconde ensuite. En attendant #27, la commande
+  complète échoue, faute de code à compiler ; `docker compose up --build -d pulse-api auth-simulator` fonctionne.
+- **Reste à faire** : relancer le tout avec le vrai `pulse-front` ; l'essai sur les trois postes.
+- **Choix** : un Dockerfile par projet, ceux des services Java presque identiques, plutôt qu'un seul partagé, car le
+  simulateur est traité comme un service externe ; pas de `depends_on` de `pulse-api` vers lui, pour qu'elle démarre
+  même s'il est arrêté ; des valeurs par défaut dans `compose.yaml`, pour qu'un clone neuf démarre sans fichier
+  `.env`.
+- **Comment** (Avec IA) : fichiers écrits et testés par l'agent, puis relus par Lyam. Le front a été testé avec un
+  projet Vite vide créé hors du dépôt : la page s'affiche, `/goals` renvoie `index.html`, et `/api/…` renvoie le
+  `404` de Spring. Les variables `AUTH_SERVICE_URL` et `AUTH_SIMULATOR_UNAVAILABLE` arrivent dans les conteneurs ;
+  le code Java les lira avec l'authentification.
+- **Où** : `compose.yaml`, `.env.example`, le `Dockerfile` de chaque projet, `pulse-front/nginx.conf`, `README.md`
+  (« Tout lancer avec Docker »).
 ## 2026-12-31 · Types et erreurs de l'authentification dans pulse-api
 
 - **Fait** (Lyam, Avec IA) : `pulse-api` a les types de l'authentification, l'interface `AuthServiceClient`, ses six
@@ -38,6 +56,7 @@ entrées antérieures au 18/12/2026 après-midi portent l'ancienne forme « avec
   qui l'ont activé : `git config core.hooksPath .githooks`.
 - **Où** : `.agents/regles/git-et-revue.md` (« Pull requests », « Format des messages »), `AGENTS.md`,
   `.github/pull_request_template.md`, `.githooks/commit-msg`.
+
 ## 2026-12-29 · Projet pulse-api créé
 
 - **Fait** (Lyam, Avec IA) : `pulse-api` existe, vide mais fonctionnel. Il compile, passe son test de démarrage
