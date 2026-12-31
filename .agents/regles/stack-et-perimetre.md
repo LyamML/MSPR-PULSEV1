@@ -8,7 +8,7 @@
 | `pulse-api` | Java 21, Spring Boot 4.2.0, Maven (wrapper `mvnw`) | règles métier, contrôle des droits, données |
 | `auth-simulator` | Java 21, Spring Boot 4.2.0, Maven (wrapper `mvnw`) | contrat HAC-API-001 avec les comptes de démonstration |
 | Lancement | Docker, `compose.yaml` : `docker compose up --build -d` | une image par composant |
-| CI | GitHub Actions, à chaque push et pull request vers `develop`, `release` et `main` | compile les projets, exécute leurs tests, construit les images |
+| CI | GitHub Actions, à chaque push et pull request vers `develop`, `release` et `main` | compile les projets et exécute leurs tests, sans Docker |
 | Tests | JUnit 5 (services) ; Postman (API lancée) | voir « Tests » |
 | Agents | Claude Code et Codex, lancés à la racine du dépôt, où leurs réglages sont lus | voir `AGENTS.md` |
 
@@ -80,10 +80,12 @@ conception, dans la même pull request.
 
 Consigne du prof (18/12/2026) : conteneuriser dès le début, avec une CI simple.
 
-- Une image par composant, un `compose.yaml` qui lance tout, une CI qui compile, exécute les tests et
-  construit les images ; un échec bloque la fusion.
-- La conteneurisation industrielle, l'orchestration (Swarm, Kubernetes), le déploiement en préproduction et la
-  supervision relèvent de V3 (MSPR 3).
+- **Docker** donne le même environnement aux trois membres : une image par composant, construite sur le poste,
+  et un `compose.yaml` qui lance tout.
+- **CI** : elle compile les projets et exécute leurs tests, sans construire d'image (décision du 23/12/2026) ;
+  un échec bloque la fusion.
+- La CI ne voit pas un Dockerfile cassé : un membre lance `docker compose up --build -d` avant la démo du
+  mercredi, et avant de fusionner une pull request qui touche un Dockerfile ou le `compose.yaml`.
 - Secrets : aucun dans un Dockerfile, le `compose.yaml` ou un workflow ; un `.env.example` sans valeur réelle
   est versionné à la place du `.env` ; les secrets de CI vont dans *Settings → Secrets and variables →
   Actions*.
