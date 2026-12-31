@@ -8,7 +8,6 @@
 #
 # Aucune base de données ni volume : les données sont en mémoire en V1 (décision D-15). Elles reviennent donc à
 # leur état de départ à chaque redémarrage.
-# pulse-front s'ajoutera ici quand son projet existera (issue #27).
 
 # Chaque service devient un conteneur. Compose les place sur un même réseau, où le nom du service sert d'adresse :
 # pulse-api joint le simulateur à http://auth-simulator:8082.
@@ -33,10 +32,21 @@ services:
   # service externe (conception 04, « Le simulateur, un service externe »).
   pulse-api:
     build: ./pulse-api
-    # Ouvert sur le poste pour tester l'API avec Postman ; le front passera par le réseau de Compose
+    # Ouvert sur le poste pour tester l'API avec Postman ; le front passe par le réseau de Compose
     ports:
       - "8081:8081"
     environment:
       # Adresse du service d'authentification, modifiable sans toucher au code (ACC-AUTH-11).
       # Pas encore lue par le code Java : elle le sera avec l'authentification.
       AUTH_SERVICE_URL: ${AUTH_SERVICE_URL:-http://auth-simulator:8082}
+
+  # Écrans de PULSE, servis par nginx, qui relaie aussi /api vers pulse-api (décision D-11)
+  pulse-front:
+    build: ./pulse-front
+    # L'application s'ouvre sur http://localhost:8080 ; nginx écoute sur le port 80 dans le conteneur
+    ports:
+      - "8080:80"
+    # Démarre pulse-api avant : nginx s'arrête au démarrage s'il ne trouve pas ce nom sur le réseau (nginx.conf).
+    # depends_on n'attend pas que l'API soit prête : pendant ses premières secondes, /api répond 502.
+    depends_on:
+      - pulse-api
