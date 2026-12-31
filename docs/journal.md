@@ -5,6 +5,16 @@ récentes en haut. Ce journal alimente le dossier de pilotage (L2, journal des a
 Chaque entrée porte une mention : Sans IA, Aide de l'IA ou Avec IA (`.agents/documentation/README.md`). Les
 entrées antérieures au 18/12/2026 après-midi portent l'ancienne forme « avec IA ».
 
+## 2026-12-31 · CI des deux projets Java
+
+- **Fait** (Alan, Avec IA) : à chaque push et pull request vers `develop`, `release` et `main`, GitHub compile
+  `pulse-api` et `auth-simulator` et lance leurs tests, dans deux jobs séparés (issue #29).
+- **Comment** : workflow écrit par l'agent à la demande d'Alan, qui le relit avant le commit. Il ne construit pas
+  les images Docker, comme le demande l'issue. `./mvnw package` réussit en local dans les deux projets ; le premier
+  passage sur GitHub se fera à l'ouverture de la pull request.
+- **Reste à faire** : ajouter le job `pulse-front` quand le projet sera dans `develop` (#27), vérifier qu'une erreur
+  de compilation volontaire rend la CI rouge, puis rendre les jobs obligatoires pour fusionner (avec Lyam).
+- **Où** : `.github/workflows/ci.yml`, `docs/notions-hors-cours.md`.
 ## 2026-12-31 · Les trois projets lancés avec Docker Compose
 
 - **Fait** (Lyam, Avec IA) : `docker compose up --build -d` construit et lance `pulse-front` (8080), `pulse-api`

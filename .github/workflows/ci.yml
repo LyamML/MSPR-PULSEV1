@@ -1,0 +1,60 @@
+# Intégration continue de PULSE V1 (cours Git et GitHub, « Intégration continue »), issue #29.
+# Rôle : à chaque push et pull request, GitHub compile chaque projet et lance ses tests sur une machine neuve.
+# Un job par projet : on voit tout de suite lequel échoue, et les deux projets restent indépendants (ACC-QUAL-01).
+# Le job de pulse-front s'ajoutera quand le projet existera (#27).
+
+# Nom affiché dans l'onglet « Actions » de GitHub
+name: CI
+
+# Ce qui déclenche la CI
+on:
+  # Un push sur ces branches, y compris celui que produit une fusion
+  push:
+    branches: [develop, release, main]
+  # Une pull request qui vise l'une de ces branches : l'erreur se voit avant la fusion
+  pull_request:
+    branches: [develop, release, main]
+
+# Les jobs tournent en parallèle, chacun sur sa propre machine
+jobs:
+  # Ce nom est celui à choisir dans la protection des branches pour rendre le job obligatoire
+  pulse-api:
+    # Machine Linux fournie par GitHub, supprimée à la fin du job
+    runs-on: ubuntu-latest
+    # Les commandes « run » se lancent dans le dossier du projet, où se trouve mvnw
+    defaults:
+      run:
+        working-directory: pulse-api
+    # Les étapes s'exécutent dans l'ordre ; la première qui échoue arrête le job, qui devient rouge
+    steps:
+      - name: Récupérer le code
+        # La machine est vide au départ : cette action y copie le dépôt
+        uses: actions/checkout@v7
+      - name: Installer Java 21
+        uses: actions/setup-java@v6
+        with:
+          # Temurin : distribution libre et gratuite du JDK
+          distribution: temurin
+          # Même version que dans le pom.xml ; entre guillemets pour rester du texte
+          java-version: "21"
+      - name: Compiler et tester
+        # mvnw télécharge Maven, puis « package » compile, lance les tests et crée le .jar
+        run: ./mvnw package
+
+  # Mêmes étapes que pulse-api, dans l'autre projet
+  auth-simulator:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        # Seule différence avec le job précédent : le dossier
+        working-directory: auth-simulator
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v7
+      - name: Installer Java 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Compiler et tester
+        run: ./mvnw package
