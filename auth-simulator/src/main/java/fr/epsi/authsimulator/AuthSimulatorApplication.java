@@ -14,7 +14,7 @@ public class AuthSimulatorApplication {
     /** Lancée par Java au démarrage ; args : arguments de la ligne de commande. */
     public static void main(String[] args) {
         // Démarre Spring et son serveur web
-        SpringApplication.run(AuthSimulatorApplication.class, args);
+        SpringApplication.run(AuthSimulatorApplication.class, args)
     }
 
 }
