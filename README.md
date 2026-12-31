@@ -53,7 +53,45 @@ L'équipe code avec Claude Code et Codex, selon les consignes de `AGENTS.md`.
 
 ## Lancer le projet
 
-À venir avec l'itération 0 : `docker compose up --build -d`.
+### Tout lancer avec Docker
+
+Prérequis : Docker Desktop, démarré. Java, Maven et Node.js ne sont pas nécessaires, les images les contiennent. À
+lancer depuis la racine du dépôt :
+
+```powershell
+docker compose up --build -d
+```
+
+| Service | Adresse | Réponse attendue aujourd'hui |
+| --- | --- | --- |
+| `pulse-front` | http://localhost:8080 | la page « PULSE » |
+| `pulse-api` | http://localhost:8081 | `404`, aucune route n'existe encore |
+| `auth-simulator` | http://localhost:8082 | `404`, idem |
+
+L'application s'utilise sur http://localhost:8080 : nginx y sert les écrans et relaie `/api` vers `pulse-api`. Les
+deux autres adresses servent aux tests avec Postman. Pour lancer seulement les services Java :
+
+```powershell
+docker compose up --build -d pulse-api auth-simulator
+```
+
+`docker compose ps` montre l'état des conteneurs, `docker compose logs -f` leurs journaux. Pour tout arrêter :
+
+```powershell
+docker compose down
+```
+
+Les données sont en mémoire : elles reviennent à leur état de départ à chaque redémarrage.
+
+Aucun réglage n'est nécessaire. Pour changer une variable, copier `.env.example` sous le nom `.env`, y modifier la
+valeur, puis relancer la première commande.
+
+Erreur de port au lancement :
+
+- « ports are not available » : une application lancée sans Docker occupe le port ; l'arrêter avec `Ctrl + C` dans
+  son terminal, puis relancer ;
+- « port is already allocated » : un autre conteneur l'occupe ; le trouver avec `docker ps`, l'arrêter avec
+  `docker stop <nom>`, puis relancer.
 
 ### API de PULSE seule
 
@@ -83,6 +121,9 @@ cd auth-simulator
 ## Organisation du dépôt
 
 - `pulse-api/` : API REST de PULSE
+- `auth-simulator/` : simulateur du service d'authentification, projet séparé
+- `pulse-front/` : écrans React, et la configuration nginx qui les sert dans Docker
+- `compose.yaml`, `.env.example` : lancement avec Docker et ses variables
 - `AGENTS.md`, `CLAUDE.md`, `.agents/` : consignes des agents (règles et documentation)
 - `docs/conception/` : dossier de conception
 - `docs/journal.md` : décisions et travaux, les plus récents en haut
