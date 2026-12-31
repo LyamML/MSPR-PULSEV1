@@ -336,14 +336,19 @@ flowchart LR
 ```mermaid
 flowchart LR
     push["push ou pull request<br/>sur main, release ou develop"] --> checkout["Récupération du dépôt"]
-    checkout --> build["docker compose build<br/>compilation des trois composants"]
-    build --> ok{"Succès ?"}
+    checkout --> java["pulse-api et auth-simulator<br/>compilation et tests (mvnw package)"]
+    checkout --> front["pulse-front<br/>compilation (npm run build)"]
+    java --> ok{"Succès ?"}
+    front --> ok
     ok -- "oui" --> merge["Fusion autorisée<br/>après revue"]
     ok -- "non" --> blocked["Fusion bloquée<br/>par la protection de branche"]
 ```
 
-- Le workflow GitHub Actions compile chaque composant en construisant son image : une erreur de
-  compilation fait échouer la vérification.
+- Le workflow GitHub Actions compile les trois composants et exécute les tests JUnit des deux projets Java :
+  une erreur de compilation ou un test en échec fait échouer la vérification.
+- Il ne construit aucune image Docker (décision du 23/12/2026, journal) : les images se construisent sur le
+  poste avec `docker compose up --build -d`, à lancer avant chaque démo et avant de fusionner une modification
+  d'un Dockerfile ou du `compose.yaml`.
 - Les règles de protection de `main`, `release` et `develop` imposent une pull request, une revue et une
   vérification réussie avant toute fusion.
 - Les images Java sont construites avec la phase Maven `package` et lancées par `java -jar` sur une image
