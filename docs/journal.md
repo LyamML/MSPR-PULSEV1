@@ -23,6 +23,25 @@ entrées antérieures au 18/12/2026 après-midi portent l'ancienne forme « avec
   le code Java les lira avec l'authentification.
 - **Où** : `compose.yaml`, `.env.example`, le `Dockerfile` de chaque projet, `pulse-front/nginx.conf`, `README.md`
   (« Tout lancer avec Docker »).
+## 2026-12-31 · Types et erreurs de l'authentification dans pulse-api
+
+- **Fait** (Lyam, Avec IA) : `pulse-api` a les types de l'authentification, l'interface `AuthServiceClient`, ses six
+  exceptions, les DTO de connexion et un gestionnaire d'erreurs centralisé (issue #31). On ne peut pas encore se
+  connecter : il manque `HttpAuthServiceClient`, écrit par l'équipe sans IA, puis `AuthService`, le filtre
+  `AccessControl` et `AuthController`.
+- **Choix** :
+  - l'e-mail renvoyé par le service n'est pas gardé, car PULSE ne s'en sert pas après la connexion ;
+  - les objets qui portent un mot de passe ou un jeton ne l'affichent pas s'ils sont écrits dans un journal ;
+  - deux gestionnaires d'erreurs : celui des erreurs imprévues passe en dernier, sinon une adresse inconnue
+    répondrait `500` au lieu de `404` ;
+  - toutes les classes restent directement dans `auth/`, comme le prévoit la conception, sans sous-dossier `dto` ni
+    `exception` (décision de Lyam).
+- **Conception corrigée** : dans le document 07, les exemples d'erreur n'ont plus `type` ni `instance`, que Spring
+  n'envoie pas ; le `code` est annoncé pour les erreurs du catalogue seulement.
+- **Comment** (Avec IA) : écrit par l'agent en cinq blocs, relus un par un par Lyam. Les erreurs ont été vérifiées
+  avec un contrôleur d'essai, hors du dépôt ; Postman les couvrira quand les routes existeront.
+- **Où** : `pulse-api/src/main/java/fr/epsi/pulse/auth/` et `common/`, `docs/conception/07-contrat-api.md` (« Format
+  des erreurs »).
 
 ## 2026-12-29 · Format commun des commits et des pull requests
 
