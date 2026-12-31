@@ -21,16 +21,14 @@ formalisation OpenAPI relève de PULSE V2.
 
 ### Format des erreurs
 
-Toutes les erreurs de `pulse-api` suivent le format ProblemDetail, complété d'une propriété `code`
-stable que le front utilise pour choisir son message :
+Toutes les erreurs de `pulse-api` suivent le format ProblemDetail. Celles du catalogue plus bas ont en plus
+une propriété `code` stable, que le front utilise pour choisir son message :
 
 ```json
 {
-  "type": "about:blank",
   "title": "Règle métier non respectée",
   "status": 422,
   "detail": "Ce défi n'est pas ouvert aux inscriptions.",
-  "instance": "/api/v1/me/participations",
   "code": "CHALLENGE_NOT_JOINABLE"
 }
 ```
@@ -39,11 +37,9 @@ Erreur de validation, avec le détail par champ :
 
 ```json
 {
-  "type": "about:blank",
   "title": "Requête invalide",
   "status": 400,
   "detail": "Certains champs sont invalides.",
-  "instance": "/api/v1/me/goals",
   "code": "VALIDATION_ERROR",
   "errors": {
     "targetValue": "La valeur cible doit être strictement positive."
@@ -51,8 +47,15 @@ Erreur de validation, avec le détail par champ :
 }
 ```
 
-`detail` est rédigé pour l'utilisateur : il ne contient jamais de nom de classe, de trace, de chemin de
-fichier ni de valeur de configuration.
+Un corps absent ou illisible (JSON mal écrit) donne la même réponse, sans `errors` : Spring n'a pas pu lire
+les champs.
+
+Les erreurs d'appel que Spring traite lui-même (`404` adresse inconnue, `405` méthode HTTP non prévue, `415`
+format du corps non accepté) gardent son texte en anglais et n'ont pas de `code`. Elles signalent une erreur
+de programmation, pas une action de l'utilisateur : le front affiche alors un message général.
+
+Dans les erreurs du catalogue, `detail` est rédigé pour l'utilisateur : il ne contient jamais de nom de
+classe, de trace, de chemin de fichier ni de valeur de configuration.
 
 ## Authentification
 
